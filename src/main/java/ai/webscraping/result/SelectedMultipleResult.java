@@ -6,9 +6,10 @@ import java.util.List;
 
 /**
  * The {@code /selected-multiple} endpoint returns
- * {@code Array<Array<String>>}, not a flat {@code Array<String>} — confirmed
- * against the live API. The outer wrapper is always size 1 in practice
- * but the schema reflects what the server emits, not what the spec implies.
+ * {@code Array<Array<String>>}. The spec documents one inner array per
+ * requested selector, in request order; the API currently returns a single
+ * inner array with every match in document order (a known server bug), so
+ * the outer list is currently size 1. Handle both shapes.
  */
 public final class SelectedMultipleResult {
 

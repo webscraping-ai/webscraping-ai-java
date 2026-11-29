@@ -192,6 +192,10 @@ public abstract class CommonOptions {
             return self();
         }
 
+        /**
+         * Custom JavaScript to execute on the target page. Only {@code html}
+         * runs it; the other endpoints accept and ignore it.
+         */
         public B jsScript(String jsScript) {
             this.jsScript = jsScript;
             return self();
