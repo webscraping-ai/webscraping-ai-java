@@ -1,7 +1,7 @@
 plugins {
     `java-library`
     checkstyle
-    id("com.github.spotbugs") version "6.5.13"
+    id("com.github.spotbugs") version "6.5.15"
     id("com.vanniktech.maven.publish") version "0.37.0"
     id("signing")
 }
@@ -38,7 +38,7 @@ tasks.withType<Javadoc>().configureEach {
 dependencies {
     api("com.fasterxml.jackson.core:jackson-databind:2.18.12")
 
-    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.wiremock:wiremock:3.13.2")
@@ -47,9 +47,9 @@ dependencies {
     // jackson we ship and to patched httpcomponents.
     testImplementation(enforcedPlatform("com.fasterxml.jackson:jackson-bom:2.18.12"))
     constraints {
-        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.6.3")
-        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.4.3")
-        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.4.3")
+        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.6.5")
+        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.5")
+        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.5")
     }
 }
 
