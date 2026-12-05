@@ -79,7 +79,7 @@ public final class Smoke {
 
         failures += run("account", () -> {
             AccountInfo info = client.account();
-            return String.format(Locale.ROOT, "email=%s remaining=%d", info.getEmail(), info.getRemainingApiCalls());
+            return String.format(Locale.ROOT, "email=%s remaining_total=%d", info.getEmail(), info.getRemainingTotalCredits());
         });
 
         failures += run("html", () -> nonEmpty(client.html(HtmlOptions.builder()
@@ -89,14 +89,14 @@ public final class Smoke {
             .url(TARGET).js(false).proxy(PROXY).build())));
 
         failures += run("selected", () -> nonEmpty(client.selected(SelectedOptions.builder()
-            .url(TARGET).js(false).proxy(PROXY).selector("h1").build())));
+            .url(TARGET).js(false).proxy(PROXY).selector("title").build())));
 
         failures += run("selected_multiple", () -> {
             SelectedMultipleResult out = client.selectedMultiple(SelectedMultipleOptions.builder()
                 .url(TARGET)
                 .js(false)
                 .proxy(PROXY)
-                .selectors("h1", "p")
+                .selectors("title", "p")
                 .build());
             // The API answers 200 [[]] when selectors are mis-encoded.
             List<List<String>> results = out.getResults();

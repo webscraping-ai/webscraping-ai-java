@@ -70,13 +70,13 @@ String text = client.text(TextOptions.builder()
 // CSS-selected HTML
 String heading = client.selected(SelectedOptions.builder()
     .url("https://example.com")
-    .selector("h1")
+    .selector("title")
     .build());
 
 // Multiple selectors at once
 SelectedMultipleResult parts = client.selectedMultiple(SelectedMultipleOptions.builder()
     .url("https://example.com")
-    .selectors("h1", "p")
+    .selectors("title", "p")
     .build());
 
 // LLM-powered helpers
@@ -103,7 +103,7 @@ DataResult page = client.data(DataOptions.builder()
 
 // Account quota
 AccountInfo info = client.account();
-System.out.println(info.getEmail() + " — " + info.getRemainingApiCalls() + " remaining");
+System.out.println(info.getEmail() + " — " + info.getRemainingTotalCredits() + " remaining");
 ```
 
 The API key falls back to the `WEBSCRAPING_AI_API_KEY` environment variable when
@@ -386,10 +386,11 @@ It is not charged; try again.
 - **`fields`** wraps the extracted fields under `result`:
   `FieldsResult.getResult()` returns `Map<String, String>`; every value is a
   string or `null`.
-- **`selectedMultiple`** returns `List<List<String>>` (one outer wrapper
-  containing all matches), not the flat list the spec implies.
-  `SelectedMultipleResult.getResults()` returns the outer list directly. This
-  one differs from the OpenAPI spec; every official SDK reproduces it.
+- **`selectedMultiple`** returns `List<List<String>>`. The spec documents one
+  inner list per requested selector, in request order; the API currently
+  returns a single inner list with every match in document order (a known
+  server bug). Handle both shapes. `SelectedMultipleResult.getResults()`
+  returns the outer list directly.
 
 ## Development
 

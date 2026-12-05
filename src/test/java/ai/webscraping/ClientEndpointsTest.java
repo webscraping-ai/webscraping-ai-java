@@ -220,15 +220,21 @@ class ClientEndpointsTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     void accountReturnsTypedAccountInfo() {
         stubFor(get(urlPathEqualTo("/account"))
             .willReturn(aResponse().withStatus(200)
                 .withBody("{\"email\":\"u@example.com\",\"remaining_api_calls\":42,"
+                    + "\"remaining_monthly_credits\":42,\"remaining_payg_credits\":8,"
+                    + "\"remaining_total_credits\":50,"
                     + "\"resets_at\":1762000000,\"remaining_concurrency\":5}")));
 
         AccountInfo info = client.account();
         assertThat(info.getEmail()).isEqualTo("u@example.com");
         assertThat(info.getRemainingApiCalls()).isEqualTo(42L);
+        assertThat(info.getRemainingMonthlyCredits()).isEqualTo(42L);
+        assertThat(info.getRemainingPaygCredits()).isEqualTo(8L);
+        assertThat(info.getRemainingTotalCredits()).isEqualTo(50L);
         assertThat(info.getResetsAt()).isEqualTo(1762000000L);
         assertThat(info.getRemainingConcurrency()).isEqualTo(5);
     }
