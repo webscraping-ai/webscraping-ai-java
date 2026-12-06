@@ -6,6 +6,8 @@ this file.
 ## [Unreleased]
 ### Changed
 
+- Deprecated `SerpResult.SearchInformation#getTotalResults()`: the API no longer returns `total_results`, so it is always `null`. Kept for compatibility.
+- Docs: the README's `text()` example is the page as Markdown (boilerplate stripped), not "visible text".
 - `CommonOptions.BaseBuilder#jsTimeout` parameter renamed from `jsTimeoutSeconds` to `jsTimeoutMs` (the value has always been milliseconds; source compatible). Added javadoc: `timeout` max 25000 ms (larger values are capped), `jsTimeout` max 20000 ms, and `proxy` also accepts `auto` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `customProxy`).
 - Docs: `DataOptions` `country` has no fixed `us` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or `null`. The `/data` example now shows type `book`. The SERP `gl` default is the country of `location`, `lat` + `lon` or `uule`, otherwise `us`. `/data` can throw retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `question`/`fields` a 500 `ai_unavailable` (not charged).

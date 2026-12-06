@@ -291,6 +291,7 @@ class ClientEndpointsTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation") // getTotalResults(): still decoded when a body carries it
     void serpReturnsTypedSerpResult() {
         stubFor(get(urlPathEqualTo("/serp"))
             .willReturn(aResponse().withStatus(200)
@@ -357,6 +358,7 @@ class ClientEndpointsTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation") // getTotalResults()
     void serpOmitsUnsetOptionalParamsAndHandlesAbsentFields() {
         stubFor(get(urlPathEqualTo("/serp"))
             .willReturn(aResponse().withStatus(200)
