@@ -234,7 +234,14 @@ public final class SerpResult {
             return showingResultsFor;
         }
 
-        /** The engine's estimated total result count, or {@code null} when not reported. */
+        /**
+         * The engine's estimated total result count.
+         *
+         * @return always {@code null} with the current API
+         * @deprecated the API no longer returns {@code total_results}; this is always
+         *     {@code null}. Kept for backward compatibility.
+         */
+        @Deprecated
         public Long getTotalResults() {
             return totalResults;
         }

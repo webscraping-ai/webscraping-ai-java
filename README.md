@@ -61,7 +61,7 @@ String html = client.html(HtmlOptions.builder()
     .js(true)
     .build());
 
-// Visible text
+// Page as Markdown (boilerplate stripped)
 String text = client.text(TextOptions.builder()
     .url("https://example.com")
     .textFormat("json")
@@ -176,7 +176,7 @@ for (SerpResult.OrganicResult r : serp.getOrganicResults()) {
 `0.0000001`, never `1.0E-7`). `location` and `uule` are sent exactly as given.
 
 Optional response fields (`getPosition()`, `getSnippet()`, `getDate()`, `getShowingResultsFor()`,
-`getTotalResults()`, `getPagination().getNext()`, `getRelatedSearches()`, and the
+`getPagination().getNext()`, `getRelatedSearches()`, and the
 location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationUsed()`,
 `getLat()`, `getLon()`, `getRadius()`, `OrganicResult.getPage()`,
 `getPagination().getPagesReturned()`) return `null` when the API omits them.
