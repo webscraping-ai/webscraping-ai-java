@@ -6,10 +6,8 @@ import java.util.List;
 
 /**
  * The {@code /selected-multiple} endpoint returns
- * {@code Array<Array<String>>}. The spec documents one inner array per
- * requested selector, in request order; the API currently returns a single
- * inner array with every match in document order (a known server bug), so
- * the outer list is currently size 1. Handle both shapes.
+ * {@code Array<Array<String>>}: one inner array per requested selector, in
+ * request order, each with the HTML of every element that selector matched.
  */
 public final class SelectedMultipleResult {
 

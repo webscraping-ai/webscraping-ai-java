@@ -386,11 +386,10 @@ It is not charged; try again.
 - **`fields`** wraps the extracted fields under `result`:
   `FieldsResult.getResult()` returns `Map<String, String>`; every value is a
   string or `null`.
-- **`selectedMultiple`** returns `List<List<String>>`. The spec documents one
-  inner list per requested selector, in request order; the API currently
-  returns a single inner list with every match in document order (a known
-  server bug). Handle both shapes. `SelectedMultipleResult.getResults()`
-  returns the outer list directly.
+- **`selectedMultiple`** returns `List<List<String>>`: one inner list per
+  requested selector, in request order, each with the HTML of every element
+  that selector matched. `SelectedMultipleResult.getResults()` returns the
+  outer list directly.
 
 ## Development
 
