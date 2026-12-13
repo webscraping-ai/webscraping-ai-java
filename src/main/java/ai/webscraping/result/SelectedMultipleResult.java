@@ -7,7 +7,8 @@ import java.util.List;
 /**
  * The {@code /selected-multiple} endpoint returns
  * {@code Array<Array<String>>}: one inner array per requested selector, in
- * request order, each with the HTML of every element that selector matched.
+ * request order, each with the inner HTML of every element that selector
+ * matched (empty when nothing matches).
  */
 public final class SelectedMultipleResult {
 

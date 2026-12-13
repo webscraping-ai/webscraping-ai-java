@@ -125,15 +125,16 @@ class ClientEndpointsTest {
     void selectedMultipleParsesArrayOfArrays() {
         stubFor(get(urlPathEqualTo("/selected-multiple"))
             .willReturn(aResponse().withStatus(200)
-                .withBody("[[\"Example Domain\",\"This domain is for…\"]]")));
+                .withBody("[[\"Example Domain\"],[\"This domain is for…\"]]")));
 
         SelectedMultipleResult out = client.selectedMultiple(SelectedMultipleOptions.builder()
             .url("https://example.com")
             .selectors("h1", "p")
             .build());
 
-        assertThat(out.getResults()).hasSize(1);
-        assertThat(out.getResults().get(0)).containsExactly("Example Domain", "This domain is for…");
+        assertThat(out.getResults()).hasSize(2);
+        assertThat(out.getResults().get(0)).containsExactly("Example Domain");
+        assertThat(out.getResults().get(1)).containsExactly("This domain is for…");
 
         // Selectors must be encoded as form-explode WITHOUT brackets.
         String query = lastQueryString();

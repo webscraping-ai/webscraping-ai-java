@@ -387,9 +387,9 @@ It is not charged; try again.
   `FieldsResult.getResult()` returns `Map<String, String>`; every value is a
   string or `null`.
 - **`selectedMultiple`** returns `List<List<String>>`: one inner list per
-  requested selector, in request order, each with the HTML of every element
-  that selector matched. `SelectedMultipleResult.getResults()` returns the
-  outer list directly.
+  requested selector, in request order, each with the inner HTML of every
+  element that selector matched (empty when nothing matches).
+  `SelectedMultipleResult.getResults()` returns the outer list directly.
 
 ## Development
 
