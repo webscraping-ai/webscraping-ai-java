@@ -61,7 +61,7 @@ String html = client.html(HtmlOptions.builder()
     .js(true)
     .build());
 
-// Visible text
+// Page as Markdown (boilerplate stripped)
 String text = client.text(TextOptions.builder()
     .url("https://example.com")
     .textFormat("json")
@@ -176,7 +176,7 @@ for (SerpResult.OrganicResult r : serp.getOrganicResults()) {
 `0.0000001`, never `1.0E-7`). `location` and `uule` are sent exactly as given.
 
 Optional response fields (`getPosition()`, `getSnippet()`, `getDate()`, `getShowingResultsFor()`,
-`getTotalResults()`, `getPagination().getNext()`, `getRelatedSearches()`, and the
+`getPagination().getNext()`, `getRelatedSearches()`, and the
 location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationUsed()`,
 `getLat()`, `getLon()`, `getRadius()`, `OrganicResult.getPage()`,
 `getPagination().getPagesReturned()`) return `null` when the API omits them.
@@ -386,11 +386,10 @@ It is not charged; try again.
 - **`fields`** wraps the extracted fields under `result`:
   `FieldsResult.getResult()` returns `Map<String, String>`; every value is a
   string or `null`.
-- **`selectedMultiple`** returns `List<List<String>>`. The spec documents one
-  inner list per requested selector, in request order; the API currently
-  returns a single inner list with every match in document order (a known
-  server bug). Handle both shapes. `SelectedMultipleResult.getResults()`
-  returns the outer list directly.
+- **`selectedMultiple`** returns `List<List<String>>`: one inner list per
+  requested selector, in request order, each with the inner HTML of every
+  element that selector matched (empty when nothing matches).
+  `SelectedMultipleResult.getResults()` returns the outer list directly.
 
 ## Development
 
