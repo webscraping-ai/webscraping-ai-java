@@ -134,8 +134,9 @@ stops there and is billed for the pages returned;
 `serp` throws `IllegalArgumentException` for a null or blank (whitespace-only)
 `q`, for a `page`, `pages` or `radius` below 1, and for a NaN or infinite
 `lat`/`lon`, before sending anything; checking client-side saves the round
-trip. Upper bounds (`page` 100, `pages` 5, `radius` 1000) and which location
-options may be combined are checked by the server: a 400, not billed.
+trip. Upper bounds (`page` 3, `radius` 1000) and which location options may
+be combined are checked by the server: a 400, not billed. A `pages` run that
+would go past page 3 is cut there by the server rather than rejected.
 
 ```java
 SerpResult serp = client.serp(SerpOptions.builder()
@@ -181,7 +182,8 @@ Optional response fields (`getPosition()`, `getSnippet()`, `getDate()`, `getShow
 `getPagination().getNext()`, `getRelatedSearches()`, and the
 location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationUsed()`,
 `getLat()`, `getLon()`, `getRadius()`, `OrganicResult.getPage()`,
-`getPagination().getPagesReturned()`) return `null` when the API omits them.
+`getPagination().getPagesReturned()`, `getPagination().getPagesCapped()`) return `null` when the
+API omits them, so compare `getPagesCapped()` with `Boolean.TRUE.equals(...)`.
 
 ### Search locations
 
