@@ -70,9 +70,10 @@ public final class SerpOptions {
     }
 
     /**
-     * Results page number, starting at 1 (API default 1, 10 results per page), or
-     * {@code null}. Values below 1 are rejected by the client; the server rejects a
-     * page above 100 with a 400 (not billed).
+     * Results page number, 1 to 3 (API default 1, 10 results per page), or
+     * {@code null}. Values below 1 are rejected by the client; Google requires
+     * sign-in beyond page 3, so the server rejects a page above 3 with a 400
+     * (not billed).
      */
     public Integer getPage() {
         return page;
@@ -81,9 +82,10 @@ public final class SerpOptions {
     /**
      * Number of consecutive results pages to fetch in one call, starting at
      * {@link #getPage()}, or {@code null} (API default 1). The pages come back
-     * as one de-duplicated list, billed per page returned. Values below 1 are
-     * rejected by the client; the server rejects more than 5 (or running past
-     * page 100) with a 400 (not billed).
+     * as one de-duplicated list, billed per page returned. 1 to 3: a run that
+     * would go past page 3, where Google requires sign-in, stops there and
+     * {@code pagination.pages_capped} is {@code true}. Values below 1 are
+     * rejected by the client; the server checks the range.
      */
     public Integer getPages() {
         return pages;

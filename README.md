@@ -125,9 +125,11 @@ URL. `SerpOptions` does not extend the page-scraping options (`js`, `proxy`,
 Every search runs from one fixed location — `location`, `lat` + `lon` or
 `uule`, otherwise the capital of the `gl` country — so repeats and later pages
 are consistent; `gl` defaults to the country of `location`, `lat` + `lon` or
-`uule` when given, otherwise `us`. `pages` (1–5) fetches
+`uule` when given, otherwise `us`. `pages` (1–3) fetches
 consecutive pages, starting at `page`, as one de-duplicated list, billed per
-page returned.
+page returned. A run that would go past page 3, where Google requires sign-in,
+stops there and is billed for the pages returned;
+`getPagination().getPagesCapped()` is then `true`.
 
 `serp` throws `IllegalArgumentException` for a null or blank (whitespace-only)
 `q`, for a `page`, `pages` or `radius` below 1, and for a NaN or infinite
@@ -141,7 +143,7 @@ SerpResult serp = client.serp(SerpOptions.builder()
     .engine("google")     // optional, default "google" (only engine today)
     .gl("de")             // optional two-letter country, default: the country of location, lat/lon or uule, otherwise "us"
     .hl("de")             // optional two-letter language, default "en"
-    .page(2)              // optional, 1-based, 10 results per page (server rejects > 100 with a 400)
+    .page(2)              // optional, 1-3, 10 results per page (server rejects > 3 with a 400)
     .build());
 
 System.out.println(serp.getSearchInformation().getOrganicResultsState()); // "Results for exact spelling"
@@ -152,7 +154,7 @@ for (SerpResult.OrganicResult r : serp.getOrganicResults()) {
 if (serp.getRelatedSearches() != null) {
     serp.getRelatedSearches().forEach(rs -> System.out.println("related: " + rs.getQuery()));
 }
-Integer next = serp.getPagination().getNext(); // null when there is no further page
+Integer next = serp.getPagination().getNext(); // null when there is no further page and after page 3
 ```
 
 Search from a location and fetch two pages in one call:
@@ -161,7 +163,7 @@ Search from a location and fetch two pages in one call:
 SerpResult serp = client.serp(SerpOptions.builder()
     .q("coffee machines")
     .location("Austin, TX") // or a canonical name / id from serpLocations, or .lat(30.2672).lon(-97.7431), or .uule(...)
-    .pages(2)               // optional, 1-5 consecutive pages as one de-duplicated list
+    .pages(2)               // optional, 1-3 consecutive pages as one de-duplicated list
     .build());
 
 System.out.println(serp.getSearchParameters().getLocationUsed()); // "Austin,Texas,United States"

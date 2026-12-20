@@ -372,27 +372,37 @@ public final class SerpResult {
         private final Integer current;
         private final Integer next;
         private final Integer pagesReturned;
+        private final Boolean pagesCapped;
 
         public Pagination(Integer current, Integer next) {
-            this(current, next, null);
+            this(current, next, null, null);
+        }
+
+        public Pagination(Integer current, Integer next, Integer pagesReturned) {
+            this(current, next, pagesReturned, null);
         }
 
         @JsonCreator
         public Pagination(
             @JsonProperty("current") Integer current,
             @JsonProperty("next") Integer next,
-            @JsonProperty("pages_returned") Integer pagesReturned
+            @JsonProperty("pages_returned") Integer pagesReturned,
+            @JsonProperty("pages_capped") Boolean pagesCapped
         ) {
             this.current = current;
             this.next = next;
             this.pagesReturned = pagesReturned;
+            this.pagesCapped = pagesCapped;
         }
 
         public Integer getCurrent() {
             return current;
         }
 
-        /** The next page number, or {@code null} when no further page is offered. */
+        /**
+         * The next page number, or {@code null} when no further page is offered
+         * and after page 3, beyond which Google requires sign-in.
+         */
         public Integer getNext() {
             return next;
         }
@@ -405,9 +415,19 @@ public final class SerpResult {
             return pagesReturned;
         }
 
+        /**
+         * {@code true} when {@code page} + {@code pages} - 1 went past page 3,
+         * where Google requires sign-in, so the run stopped at page 3;
+         * {@code null} otherwise (the API omits it).
+         */
+        public Boolean getPagesCapped() {
+            return pagesCapped;
+        }
+
         @Override
         public String toString() {
-            return "Pagination{current=" + current + ", next=" + next + ", pagesReturned=" + pagesReturned + "}";
+            return "Pagination{current=" + current + ", next=" + next + ", pagesReturned=" + pagesReturned
+                + ", pagesCapped=" + pagesCapped + "}";
         }
     }
 }
