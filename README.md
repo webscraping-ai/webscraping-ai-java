@@ -136,7 +136,8 @@ stops there and is billed for the pages returned;
 `lat`/`lon`, before sending anything; checking client-side saves the round
 trip. Upper bounds (`page` 3, `radius` 1000) and which location options may
 be combined are checked by the server: a 400, not billed. A `pages` run that
-would go past page 3 is cut there by the server rather than rejected.
+would go past page 3 (e.g. `.page(2).pages(3)`) stops there, with
+`getPagesCapped()` `true`.
 
 ```java
 SerpResult serp = client.serp(SerpOptions.builder()
