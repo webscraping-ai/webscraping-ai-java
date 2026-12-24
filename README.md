@@ -125,19 +125,15 @@ URL. `SerpOptions` does not extend the page-scraping options (`js`, `proxy`,
 Every search runs from one fixed location — `location`, `lat` + `lon` or
 `uule`, otherwise the capital of the `gl` country — so repeats and later pages
 are consistent; `gl` defaults to the country of `location`, `lat` + `lon` or
-`uule` when given, otherwise `us`. `pages` (1–3) fetches
+`uule` when given, otherwise `us`. `pages` fetches
 consecutive pages, starting at `page`, as one de-duplicated list, billed per
-page returned. A run that would go past page 3, where Google requires sign-in,
-stops there and is billed for the pages returned;
-`getPagination().getPagesCapped()` is then `true`.
+page returned; the API may stop early (`getPagination().getPagesCapped()`).
 
 `serp` throws `IllegalArgumentException` for a null or blank (whitespace-only)
 `q`, for a `page`, `pages` or `radius` below 1, and for a NaN or infinite
 `lat`/`lon`, before sending anything; checking client-side saves the round
-trip. Upper bounds (`page` 3, `radius` 1000) and which location options may
-be combined are checked by the server: a 400, not billed. A `pages` run that
-would go past page 3 (e.g. `.page(2).pages(3)`) stops there, with
-`getPagesCapped()` `true`.
+trip. Upper bounds (see the [API docs](https://webscraping.ai/docs#serp)) and
+which location options may be combined are checked by the server.
 
 ```java
 SerpResult serp = client.serp(SerpOptions.builder()
@@ -145,7 +141,7 @@ SerpResult serp = client.serp(SerpOptions.builder()
     .engine("google")     // optional, default "google" (only engine today)
     .gl("de")             // optional two-letter country, default: the country of location, lat/lon or uule, otherwise "us"
     .hl("de")             // optional two-letter language, default "en"
-    .page(2)              // optional, 1-3, 10 results per page (server rejects > 3 with a 400)
+    .page(2)              // optional results page to fetch, 1-based, 10 results per page
     .build());
 
 System.out.println(serp.getSearchInformation().getOrganicResultsState()); // "Results for exact spelling"
@@ -156,7 +152,7 @@ for (SerpResult.OrganicResult r : serp.getOrganicResults()) {
 if (serp.getRelatedSearches() != null) {
     serp.getRelatedSearches().forEach(rs -> System.out.println("related: " + rs.getQuery()));
 }
-Integer next = serp.getPagination().getNext(); // null when there is no further page and after page 3
+Integer next = serp.getPagination().getNext(); // null when there is no further page
 ```
 
 Search from a location and fetch two pages in one call:
@@ -165,7 +161,7 @@ Search from a location and fetch two pages in one call:
 SerpResult serp = client.serp(SerpOptions.builder()
     .q("coffee machines")
     .location("Austin, TX") // or a canonical name / id from serpLocations, or .lat(30.2672).lon(-97.7431), or .uule(...)
-    .pages(2)               // optional, 1-3 consecutive pages as one de-duplicated list
+    .pages(2)               // optional, consecutive pages as one de-duplicated list
     .build());
 
 System.out.println(serp.getSearchParameters().getLocationUsed()); // "Austin,Texas,United States"
@@ -183,8 +179,7 @@ Optional response fields (`getPosition()`, `getSnippet()`, `getDate()`, `getShow
 `getPagination().getNext()`, `getRelatedSearches()`, and the
 location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationUsed()`,
 `getLat()`, `getLon()`, `getRadius()`, `OrganicResult.getPage()`,
-`getPagination().getPagesReturned()`, `getPagination().getPagesCapped()`) return `null` when the
-API omits them, so compare `getPagesCapped()` with `Boolean.TRUE.equals(...)`.
+`getPagination().getPagesReturned()`, `getPagination().getPagesCapped()`) return `null` when the API omits them.
 
 ### Search locations
 

@@ -142,7 +142,7 @@ class ClientValidationTest {
     @Test
     void serpLeavesUpperBoundsAndLocationCombinationsToTheServer() {
         Client counting = countingClient();
-        counting.serp(SerpOptions.builder().q("coffee").page(4).pages(6).radius(5000)
+        counting.serp(SerpOptions.builder().q("coffee").page(100).pages(5).radius(5000)
             .location("Austin").uule("w+x").lat(91).lon(-181).build());
         assertThat(requests.get()).isEqualTo(1);
     }

@@ -400,8 +400,8 @@ public final class SerpResult {
         }
 
         /**
-         * The next page number, or {@code null} when no further page is offered
-         * and after page 3, beyond which Google requires sign-in.
+         * The next page number, or {@code null} when no further page is offered,
+         * including past the API's page limit.
          */
         public Integer getNext() {
             return next;
@@ -416,9 +416,9 @@ public final class SerpResult {
         }
 
         /**
-         * {@code true} when {@code page} + {@code pages} - 1 went past page 3,
-         * where Google requires sign-in, so the run stopped at page 3;
-         * {@code null} otherwise (the API omits it).
+         * {@code true} when the API stopped the run at its page limit (see
+         * https://webscraping.ai/docs#serp); {@code null} otherwise (the API
+         * omits it).
          */
         public Boolean getPagesCapped() {
             return pagesCapped;

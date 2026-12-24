@@ -173,16 +173,15 @@ public final class Client {
      * <p>Every search runs from one fixed location ({@code location},
      * {@code lat} + {@code lon} or {@code uule}, otherwise the capital of the
      * {@code gl} country), so repeats and later pages are consistent.
-     * {@code pages} (1-3) fetches consecutive pages as one de-duplicated list;
-     * a run that would go past page 3, where Google requires sign-in, stops
-     * there ({@code pagination.pages_capped}).
+     * {@code pages} fetches consecutive pages as one de-duplicated list; the
+     * API may stop early ({@code pagination.pages_capped}).
      *
      * <p>{@code opts.q} must not be blank, {@code opts.page},
      * {@code opts.pages} and {@code opts.radius}, when set, must be at least
      * 1, and {@code opts.lat}/{@code opts.lon} must be finite; all are
      * checked before any request (checking client-side saves the round
-     * trip). Upper bounds (page 3, radius 1000) and which location options
-     * may be combined are checked by the server: a 400, not billed.
+     * trip). Upper bounds (see https://webscraping.ai/docs#serp) and which
+     * location options may be combined are checked by the server.
      * The query and location are sent exactly as given; lat/lon are sent as
      * plain decimals rounded to 7 fractional digits.
      *

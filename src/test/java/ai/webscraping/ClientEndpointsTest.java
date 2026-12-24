@@ -442,7 +442,7 @@ class ClientEndpointsTest {
     }
 
     @Test
-    void serpDecodesPagesCappedAtPage3() {
+    void serpDecodesPagesCapped() {
         stubFor(get(urlPathEqualTo("/serp"))
             .willReturn(aResponse().withStatus(200)
                 .withBody("{\"organic_results\":[],"
