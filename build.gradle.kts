@@ -60,7 +60,7 @@ tasks.test {
     }
 }
 
-// CI matrix entries pass -Ptest.java=<11|17|21> to run the test JVM on a
+// CI matrix entries pass -Ptest.java=<11|17|21|25> to run the test JVM on a
 // specific JDK toolchain while the Gradle daemon stays on JDK 21.
 val testJavaProperty: String? = project.findProperty("test.java") as String?
 if (testJavaProperty != null) {
