@@ -174,7 +174,7 @@ public final class Client {
      * {@code lat} + {@code lon} or {@code uule}, otherwise the capital of the
      * {@code gl} country), so repeats and later pages are consistent.
      * {@code pages} fetches consecutive pages as one de-duplicated list; the
-     * API may stop early ({@code pagination.pages_capped}).
+     * API may return fewer pages (see {@code pagination}).
      *
      * <p>{@code opts.q} must not be blank, {@code opts.page},
      * {@code opts.pages} and {@code opts.radius}, when set, must be at least

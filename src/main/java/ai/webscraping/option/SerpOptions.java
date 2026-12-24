@@ -82,8 +82,8 @@ public final class SerpOptions {
      * Number of consecutive results pages to fetch in one call, starting at
      * {@link #getPage()}, or {@code null} (API default 1). The pages come back
      * as one de-duplicated list, billed per page returned. Values below 1 are
-     * rejected by the client; the server checks the range and may stop the run
-     * early ({@code pagination.pages_capped}).
+     * rejected by the client; the server checks the range and may return fewer
+     * pages (see {@code pagination.pages_returned} and {@code pages_capped}).
      */
     public Integer getPages() {
         return pages;

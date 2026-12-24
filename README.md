@@ -127,7 +127,8 @@ Every search runs from one fixed location — `location`, `lat` + `lon` or
 are consistent; `gl` defaults to the country of `location`, `lat` + `lon` or
 `uule` when given, otherwise `us`. `pages` fetches
 consecutive pages, starting at `page`, as one de-duplicated list, billed per
-page returned; the API may stop early (`getPagination().getPagesCapped()`).
+page returned. It may return fewer pages (`getPagination().getPagesReturned()`);
+`getPagination().getPagesCapped()` is `true` when the API's page limit stopped it.
 
 `serp` throws `IllegalArgumentException` for a null or blank (whitespace-only)
 `q`, for a `page`, `pages` or `radius` below 1, and for a NaN or infinite
