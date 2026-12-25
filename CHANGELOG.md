@@ -13,6 +13,8 @@ this file.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or `null`. The `/data` example now shows type `book`. The SERP `gl` default is the country of `location`, `lat` + `lon` or `uule`, otherwise `us`. `/data` can throw retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `question`/`fields` a 500 `ai_unavailable` (not charged).
 - `./gradlew smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - `AccountInfo` gains `getRemainingMonthlyCredits()`, `getRemainingPaygCredits()` and `getRemainingTotalCredits()` (`Long`, nullable); `getRemainingApiCalls()` is deprecated (alias of the monthly count). Docs: README and `./gradlew smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `selectedMultiple` docs say the response holds one list per selector, in request order; `jsScript` is only run by `html`.
+- Docs: `SerpOptions` `page`/`pages` no longer state numeric limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- `SerpResult.Pagination.getPagesCapped()` (`pages_capped`): `true` when the API stopped a `pages` run at its page limit, `null` otherwise.
 
 ## 4.3.1 — 2026-10-24
 ### Security

@@ -70,9 +70,9 @@ public final class SerpOptions {
     }
 
     /**
-     * Results page number, starting at 1 (API default 1, 10 results per page), or
-     * {@code null}. Values below 1 are rejected by the client; the server rejects a
-     * page above 100 with a 400 (not billed).
+     * Results page to fetch, starting at 1 (API default 1, 10 results per page), or
+     * {@code null}. Values below 1 are rejected by the client; the server checks
+     * the upper limit (a 400, not billed).
      */
     public Integer getPage() {
         return page;
@@ -82,8 +82,8 @@ public final class SerpOptions {
      * Number of consecutive results pages to fetch in one call, starting at
      * {@link #getPage()}, or {@code null} (API default 1). The pages come back
      * as one de-duplicated list, billed per page returned. Values below 1 are
-     * rejected by the client; the server rejects more than 5 (or running past
-     * page 100) with a 400 (not billed).
+     * rejected by the client; the server checks the range and may return fewer
+     * pages (see {@code pagination.pages_returned} and {@code pages_capped}).
      */
     public Integer getPages() {
         return pages;

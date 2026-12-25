@@ -125,15 +125,16 @@ URL. `SerpOptions` does not extend the page-scraping options (`js`, `proxy`,
 Every search runs from one fixed location — `location`, `lat` + `lon` or
 `uule`, otherwise the capital of the `gl` country — so repeats and later pages
 are consistent; `gl` defaults to the country of `location`, `lat` + `lon` or
-`uule` when given, otherwise `us`. `pages` (1–5) fetches
+`uule` when given, otherwise `us`. `pages` fetches
 consecutive pages, starting at `page`, as one de-duplicated list, billed per
-page returned.
+page returned. It may return fewer pages (`getPagination().getPagesReturned()`);
+`getPagination().getPagesCapped()` is `true` when the API's page limit stopped it.
 
 `serp` throws `IllegalArgumentException` for a null or blank (whitespace-only)
 `q`, for a `page`, `pages` or `radius` below 1, and for a NaN or infinite
 `lat`/`lon`, before sending anything; checking client-side saves the round
-trip. Upper bounds (`page` 100, `pages` 5, `radius` 1000) and which location
-options may be combined are checked by the server: a 400, not billed.
+trip. Upper bounds (see the [API docs](https://webscraping.ai/docs#serp)) and
+which location options may be combined are checked by the server.
 
 ```java
 SerpResult serp = client.serp(SerpOptions.builder()
@@ -141,7 +142,7 @@ SerpResult serp = client.serp(SerpOptions.builder()
     .engine("google")     // optional, default "google" (only engine today)
     .gl("de")             // optional two-letter country, default: the country of location, lat/lon or uule, otherwise "us"
     .hl("de")             // optional two-letter language, default "en"
-    .page(2)              // optional, 1-based, 10 results per page (server rejects > 100 with a 400)
+    .page(2)              // optional results page to fetch, 1-based, 10 results per page
     .build());
 
 System.out.println(serp.getSearchInformation().getOrganicResultsState()); // "Results for exact spelling"
@@ -161,7 +162,7 @@ Search from a location and fetch two pages in one call:
 SerpResult serp = client.serp(SerpOptions.builder()
     .q("coffee machines")
     .location("Austin, TX") // or a canonical name / id from serpLocations, or .lat(30.2672).lon(-97.7431), or .uule(...)
-    .pages(2)               // optional, 1-5 consecutive pages as one de-duplicated list
+    .pages(2)               // optional, consecutive pages as one de-duplicated list
     .build());
 
 System.out.println(serp.getSearchParameters().getLocationUsed()); // "Austin,Texas,United States"
@@ -179,7 +180,7 @@ Optional response fields (`getPosition()`, `getSnippet()`, `getDate()`, `getShow
 `getPagination().getNext()`, `getRelatedSearches()`, and the
 location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationUsed()`,
 `getLat()`, `getLon()`, `getRadius()`, `OrganicResult.getPage()`,
-`getPagination().getPagesReturned()`) return `null` when the API omits them.
+`getPagination().getPagesReturned()`, `getPagination().getPagesCapped()`) return `null` when the API omits them.
 
 ### Search locations
 

@@ -438,6 +438,21 @@ class ClientEndpointsTest {
         assertThat(out.getSearchParameters().getLocationUsed()).isNull();
         assertThat(out.getOrganicResults().get(0).getPage()).isNull();
         assertThat(out.getPagination().getPagesReturned()).isNull();
+        assertThat(out.getPagination().getPagesCapped()).isNull();
+    }
+
+    @Test
+    void serpDecodesPagesCapped() {
+        stubFor(get(urlPathEqualTo("/serp"))
+            .willReturn(aResponse().withStatus(200)
+                .withBody("{\"organic_results\":[],"
+                    + "\"pagination\":{\"current\":2,\"pages_returned\":2,\"pages_capped\":true}}")));
+
+        SerpResult out = client.serp(SerpOptions.builder().q("coffee").page(2).pages(3).build());
+        assertThat(lastQueryString()).isEqualTo("api_key=test-key&q=coffee&page=2&pages=3");
+        assertThat(out.getPagination().getPagesCapped()).isTrue();
+        assertThat(out.getPagination().getNext()).isNull();
+        assertThat(out.getPagination().getPagesReturned()).isEqualTo(2);
     }
 
     @Test
