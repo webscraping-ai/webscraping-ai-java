@@ -15,6 +15,7 @@ this file.
 - `AccountInfo` gains `getRemainingMonthlyCredits()`, `getRemainingPaygCredits()` and `getRemainingTotalCredits()` (`Long`, nullable); `getRemainingApiCalls()` is deprecated (alias of the monthly count). Docs: README and `./gradlew smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `selectedMultiple` docs say the response holds one list per selector, in request order; `jsScript` is only run by `html`.
 - Docs: `SerpOptions` `page`/`pages` no longer state numeric limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
 - `SerpResult.Pagination.getPagesCapped()` (`pages_capped`): `true` when the API stopped a `pages` run at its page limit, `null` otherwise.
+- CI also tests on JDK 25 (LTS), alongside 11, 17 and 21. The compile target stays `release = 11`.
 
 ## 4.3.1 — 2026-10-24
 ### Security
