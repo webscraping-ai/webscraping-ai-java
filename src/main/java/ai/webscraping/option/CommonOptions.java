@@ -130,7 +130,7 @@ public abstract class CommonOptions {
 
         /**
          * Maximum time in milliseconds to retrieve the target page (API default
-         * 10000, max 25000; larger values are capped).
+         * 10000; the API caps larger values, see https://webscraping.ai/docs).
          */
         public B timeout(int timeoutMs) {
             this.timeout = timeoutMs;
@@ -144,7 +144,7 @@ public abstract class CommonOptions {
 
         /**
          * Maximum JavaScript rendering time in milliseconds after page load (API
-         * default 2000, max 20000).
+         * default 2000).
          */
         public B jsTimeout(int jsTimeoutMs) {
             this.jsTimeout = jsTimeoutMs;

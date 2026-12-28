@@ -8,12 +8,12 @@ this file.
 
 - Deprecated `SerpResult.SearchInformation#getTotalResults()`: the API no longer returns `total_results`, so it is always `null`. Kept for compatibility.
 - Docs: the README's `text()` example is the page as Markdown (boilerplate stripped), not "visible text".
-- `CommonOptions.BaseBuilder#jsTimeout` parameter renamed from `jsTimeoutSeconds` to `jsTimeoutMs` (the value has always been milliseconds; source compatible). Added javadoc: `timeout` max 25000 ms (larger values are capped), `jsTimeout` max 20000 ms, and `proxy` also accepts `auto` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `customProxy`).
+- `CommonOptions.BaseBuilder#jsTimeout` parameter renamed from `jsTimeoutSeconds` to `jsTimeoutMs` (the value has always been milliseconds; source compatible). Added javadoc for `timeout` and `jsTimeout`, and `proxy` also accepts `auto` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `customProxy`).
 - Docs: `DataOptions` `country` has no fixed `us` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or `null`. The `/data` example now shows type `book`. The SERP `gl` default is the country of `location`, `lat` + `lon` or `uule`, otherwise `us`. `/data` can throw retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `question`/`fields` a 500 `ai_unavailable` (not charged).
 - `./gradlew smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - `AccountInfo` gains `getRemainingMonthlyCredits()`, `getRemainingPaygCredits()` and `getRemainingTotalCredits()` (`Long`, nullable); `getRemainingApiCalls()` is deprecated (alias of the monthly count). Docs: README and `./gradlew smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `selectedMultiple` docs say the response holds one list per selector, in request order; `jsScript` is only run by `html`.
-- Docs: `SerpOptions` `page`/`pages` no longer state numeric limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- Docs: exact API limits (`timeout`, `jsTimeout`, `SerpOptions` `page`/`pages`/`radius`, `SerpLocationsOptions` `limit`) are no longer stated; the current limits are in the API docs (https://webscraping.ai/docs).
 - `SerpResult.Pagination.getPagesCapped()` (`pages_capped`): `true` when the API stopped a `pages` run at its page limit, `null` otherwise.
 - CI also tests on JDK 25 (LTS), alongside 11, 17 and 21. The compile target stays `release = 11`.
 

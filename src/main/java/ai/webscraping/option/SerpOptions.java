@@ -124,7 +124,7 @@ public final class SerpOptions {
     /**
      * Radius in meters around the location or {@code lat}/{@code lon}, or
      * {@code null}. Values below 1 are rejected by the client; the server
-     * rejects more than 1000 with a 400 (not billed).
+     * checks the upper limit (a 400, not billed).
      */
     public Integer getRadius() {
         return radius;
