@@ -244,14 +244,14 @@ public final class Client {
 
     // ---------- /serp/locations ----------
     /**
-     * Looks up names for {@link SerpOptions.Builder#location(String)}: up to
-     * 10 matching locations, most populous first. Pass a result's
+     * Looks up names for {@link SerpOptions.Builder#location(String)} and
+     * returns matching locations, most populous first. Pass a result's
      * {@link SerpLocation#getCanonicalName()} (or {@link SerpLocation#getId()})
      * as the {@code location}. Matches English names (e.g. {@code petersburg}).
      * Free on the server, which needs no API key for it.
      *
      * @throws IllegalArgumentException if {@code opts} is null or
-     *     {@code opts.limit} is below 1 (the server rejects more than 10 with a 400)
+     *     {@code opts.limit} is below 1 (the server checks the upper limit)
      */
     public List<SerpLocation> serpLocations(SerpLocationsOptions opts) {
         require(opts, "opts");

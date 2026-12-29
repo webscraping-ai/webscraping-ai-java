@@ -184,16 +184,16 @@ location/multi-page fields `getPages()`, `getLocationRequested()`, `getLocationU
 
 ### Search locations
 
-`serpLocations` calls `GET /serp/locations` to look up names for `location`:
-up to 10 matching locations, most populous first. It matches English names
+`serpLocations` calls `GET /serp/locations` to look up names for `location`.
+It returns matching locations, most populous first. It matches English names
 (e.g. `petersburg`); `/serp`'s `location` also accepts local-language names
 of large cities. The endpoint is free and needs no API key. `limit` below 1
-throws `IllegalArgumentException`; the server rejects more than 10 with a 400.
+throws `IllegalArgumentException`; the server checks the upper limit.
 
 ```java
 List<SerpLocation> locations = client.serpLocations(SerpLocationsOptions.builder()
     .q("austin") // optional; without it, the most populous locations
-    .limit(3)    // optional, 1-10 (default 10)
+    .limit(3)    // optional (default 10)
     .build());
 
 SerpLocation austin = locations.get(0);

@@ -28,8 +28,8 @@ public final class SerpLocationsOptions {
 
     /**
      * Maximum number of locations to return, or {@code null} (API default 10).
-     * Values below 1 are rejected by the client; the server rejects more than
-     * 10 with a 400.
+     * Values below 1 are rejected by the client; the server checks the
+     * upper limit.
      */
     public Integer getLimit() {
         return limit;
