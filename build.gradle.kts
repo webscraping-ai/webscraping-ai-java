@@ -36,20 +36,20 @@ tasks.withType<Javadoc>().configureEach {
 }
 
 dependencies {
-    api("com.fasterxml.jackson.core:jackson-databind:2.18.12")
+    api("com.fasterxml.jackson.core:jackson-databind:2.18.13")
 
     testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("org.wiremock:wiremock:3.13.2")
+    testImplementation("org.wiremock:wiremock:3.13.3")
     testImplementation("org.assertj:assertj-core:3.27.7")
     // WireMock drags in a newer jackson and older httpcomponents; pin tests to the
     // jackson we ship and to patched httpcomponents.
-    testImplementation(enforcedPlatform("com.fasterxml.jackson:jackson-bom:2.18.12"))
+    testImplementation(enforcedPlatform("com.fasterxml.jackson:jackson-bom:2.18.13"))
     constraints {
-        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.6.5")
-        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.5")
-        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.5")
+        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.7")
+        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.5.1")
+        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.5.1")
     }
 }
 
